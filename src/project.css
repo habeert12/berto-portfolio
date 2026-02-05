@@ -1,0 +1,287 @@
+/* ── SECTION CONTAINER ───────────────────────────────────────── */
+.projects-section {
+  padding: 100px 120px;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── HEADER ──────────────────────────────────────────────────── */
+.projects-header {
+  margin-bottom: 100px;
+  max-width: 900px;
+}
+
+.section-label {
+   font-family: "Oxanium", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .8rem;
+  font-weight: 600;
+  color: #ffaa20;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+  display: block;
+}
+
+.projects-title {
+  font-family: "Oxanium", sans-serif;
+  font-optical-sizing: auto;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: #eee;
+}
+
+.projects-title span {
+  color: #ffaa20;
+  font-weight: 700;
+}
+
+/* ── GRID ────────────────────────────────────────────────────── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+/* ── PROFESSIONAL CARD (The Enhancement) ──────────────────────── */
+.project-card {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(145deg, rgba(20, 20, 20, 0.4) 0%, rgba(5, 5, 5, 0.2) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.05); /* Very faint border */
+  border-bottom: 1px solid #ffa9208e;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  position: relative;
+}
+
+/* The "Glow" Effect on Hover */
+.project-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(255, 170, 32, 0.3);
+  background: rgba(25, 25, 25, 0.6);
+  /* This creates the "depth" on a black background */
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    0 0 20px rgba(255, 170, 32, 0.05); 
+}
+
+/* ── IMAGE ───────────────────────────────────────────────────── */
+.project-image-container {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.project-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8; /* Dimmer by default to blend with black */
+  transition: all 0.7s ease;
+}
+
+.project-card:hover .project-image-container img {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+
+/* ── CONTENT ─────────────────────────────────────────────────── */
+.project-body {
+  padding: 2.2rem;
+  background: transparent;
+}
+
+.project-index {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  color: rgba(255, 169, 32, 0.853);
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.project-name {
+  font-size: 1.45rem;
+  font-weight: 500;
+  margin-bottom: 0.8rem;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+
+.project-text {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #999; /* Grey text is easier to read on black than pure white */
+  margin-bottom: 1.8rem;
+}
+
+/* ── TAGS ────────────────────────────────────────────────────── */
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto; /* Pushes tags to bottom */
+}
+
+.tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.0rem;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.501);
+  border-radius: 4px;
+  color: #eaeaea;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.project-card:hover .tag {
+  color: #ffaa20;
+  border-color: rgba(255, 170, 32, 0.2);
+}
+
+/* ── RESPONSIVE ─────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .projects-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 680px) {
+  .projects-grid { grid-template-columns: 1fr; }
+}
+
+
+/* Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── SCROLL ENTER / EXIT ANIMATION (ADD ONLY) ─────────────────── */
+
+/* Initial hidden state */
+.project-card {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Enter view */
+.project-card.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Exit view */
+.project-card.out-view {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+/* ── HEADER SCROLL ANIMATION (ADD ONLY) ───────────────────────── */
+
+/* Initial hidden state */
+.projects-header,
+.section-label,
+.projects-title {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Enter */
+.projects-header.in-view,
+.section-label.in-view,
+.projects-title.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Exit */
+.projects-header.out-view,
+.section-label.out-view,
+.projects-title.out-view {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* Subtle stagger for polish */
+.projects-header.in-view .section-label {
+  transition-delay: 0.1s;
+}
+
+.projects-header.in-view .projects-title {
+  transition-delay: 0.25s;
+}
+
+/* ── MOBILE RESPONSIVE FIX ───────────────────────────────────── */
+@media (max-width: 680px) {
+
+  /* Section spacing */
+  .projects-section {
+    margin-bottom: -50px;
+    padding: 70px 20px;
+  }
+
+  /* Header spacing */
+  .projects-header {
+    margin-bottom: 50px;
+  }
+
+  .section-label {
+    letter-spacing: 4px;
+    font-size: 0.7rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .projects-title {
+    font-size: clamp(2rem, 8vw, 2.6rem);
+    line-height: 1.15;
+  }
+
+  /* Grid gap */
+  .projects-grid {
+    gap: 1.6rem;
+  }
+
+  /* Card spacing */
+  .project-body {
+    padding: 1.5rem;
+  }
+
+  .project-name {
+    font-size: 1.25rem;
+  }
+
+  .project-text {
+    font-size: 0.85rem;
+    margin-bottom: 1.4rem;
+  }
+
+  /* Tags */
+  .project-tags {
+    gap: 8px;
+  }
+
+  .tag {
+    font-size: 0.7rem;
+    padding: 3px 8px;
+  }
+}

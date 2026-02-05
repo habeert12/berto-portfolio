@@ -1,0 +1,372 @@
+/* FULL WIDTH CONTACT SECTION */
+.contact-section-minimal {
+  width: 100%;
+  padding: 100px 6%;
+  display: flex;
+  justify-content: center;
+}
+
+/* INNER WRAPPER */
+.contact-inner {
+  width: 100%;
+  max-width: 1600px;
+  display: grid;
+  grid-template-columns: 45% 55%;
+  gap: 80px;
+
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 32px;
+
+  /* FIXED SPACING */
+  padding: 90px 90px 40px;
+  align-items: start;
+
+  backdrop-filter: blur(14px);
+}
+
+/* LEFT COLUMN (LOGO + IMAGE) */
+.contact-image {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+/* BRAND TOP LEFT */
+.contact-image .contact-brand-link {
+  margin: 0;
+  align-self: flex-start;
+}
+
+/* BRAND LINK */
+.contact-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  position: relative;
+
+  opacity: 0;
+  transform: translateY(12px);
+  animation: brandFadeUp 0.8s ease forwards;
+  animation-delay: 0.4s;
+}
+
+/* LOGO */
+.contact-brand-link img {
+  width: 70px;
+  transition: transform 0.4s ease;
+}
+
+/* BRAND NAME */
+.brand-name {
+  font-size: 18px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  color: #fff;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.brand-name::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 1px;
+  background: #ff9900;
+  transition: width 0.4s ease;
+}
+
+/* BRAND HOVER */
+.contact-brand-link:hover img {
+  transform: translateY(-2px) scale(1.05);
+}
+
+.contact-brand-link:hover .brand-name {
+  color: #ff9900;
+}
+
+.contact-brand-link:hover .brand-name::after {
+  width: 100%;
+}
+
+.contact-brand-link:hover {
+  filter: drop-shadow(0 0 8px rgba(255, 153, 0, 0.25));
+}
+
+/* RIGHT COLUMN */
+.contact-info {
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TEXT */
+.contact-heading {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.contact-heading span {
+  color: #ff9900;
+}
+
+.contact-text {
+  margin-top: 20px;
+  max-width: 440px;
+  line-height: 1.6;
+  color: #b5b5b5;
+}
+
+/* FORM */
+.contact-form-minimal {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 24px;
+}
+
+/* INPUT FIELDS */
+.field {
+  position: relative;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 12px 0;
+  color: #fff;
+  outline: none;
+}
+
+.field textarea {
+  resize: none;
+}
+
+.field label {
+  position: absolute;
+  left: 0;
+  top: 12px;
+  font-size: 14px;
+  color: #888;
+  pointer-events: none;
+  transition: 0.3s ease;
+}
+
+.field input:focus + label,
+.field textarea:focus + label,
+.field input:valid + label,
+.field textarea:valid + label {
+  top: -10px;
+  font-size: 12px;
+  color: #ff9900;
+}
+
+/* BUTTON + SOCIALS */
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 6px;
+}
+
+/* BUTTON */
+.contact-send-btn {
+  padding: 12px 28px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.contact-send-btn:hover {
+  background: #ff9900;
+  color: #000;
+}
+
+/* SOCIALS */
+.contact-socials {
+  display: flex;
+  gap: 8px;
+}
+
+.contact-socials a {
+  font-size: 20px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
+.contact-socials a:hover {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
+  .contact-section-minimal {
+    padding: 80px 5%; /* reduce outer spacing */
+  }
+
+  .contact-inner {
+    grid-template-columns: 1fr;
+    padding: 50px 40px 40px; /* tighter inner spacing */
+  }
+
+  .contact-heading {
+    font-size: 2.4rem;
+  }
+
+  .contact-image {
+    margin-bottom: 32px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .contact-section-minimal {
+    padding: 30px 4%; /* smaller top & bottom */
+    margin-top: 0;    /* remove negative margin for cleaner spacing */
+  }
+
+  .contact-inner {
+    padding: 32px 20px 28px; /* 🔥 compact card spacing */
+    border-radius: 20px;
+    gap: 36px;
+  }
+
+  .contact-heading {
+    font-size: 2rem;
+    margin-top: 0;
+  }
+
+  .contact-text {
+    margin-top: 14px;
+  }
+
+  .contact-image {
+    margin-bottom: 20px;
+  }
+
+  .contact-form-minimal {
+    gap: 22px;
+  }
+}
+
+
+/* ANIMATION */
+@keyframes brandFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CONTACT IMAGE GLOW */
+.contact-image-glow {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s ease-out; /* smooth movement */
+}
+
+/* Glowing pulse circle behind contact image */
+.contact-image-glow::before {
+  content: "";
+  position: absolute;
+  width: 250px; /* adjust size as needed */
+  height: 250px;
+  border-radius: 50%;
+  background: #ff9900; /* adjust color to match your theme */
+  opacity: 0.5;
+  filter: blur(45px);
+  animation: contactPulseGlow 3.5s infinite ease-in-out;
+  z-index: 1;
+}
+
+.contact-image-glow img {
+  max-width: 100%;
+  border-radius: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Pulse animation specific to contact section */
+@keyframes contactPulseGlow {
+  0% {
+    transform: scale(1.3);
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: scale(1.8);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: scale(1.3);
+    opacity: 0.3;
+  }
+}
+
+/* SCROLL ANIMATION - FADE UP */
+.scroll-fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s ease, transform 0.45s ease;
+}
+
+.scroll-fade-up.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* SLIDE IN FROM LEFT */
+.scroll-slide-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition: opacity 0.5s ease, transform 0.45s ease;
+}
+
+.scroll-slide-left.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* SLIDE IN FROM RIGHT */
+.scroll-slide-right {
+  opacity: 0;
+  transform: translateX(32px);
+  transition: opacity 0.5s ease, transform 0.45s ease;
+}
+
+.scroll-slide-right.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.scroll-delay-1 { transition-delay: 0.08s; }
+.scroll-delay-2 { transition-delay: 0.16s; }
+.scroll-delay-3 { transition-delay: 0.24s; }
+.scroll-delay-4 { transition-delay: 0.32s; }
+
+

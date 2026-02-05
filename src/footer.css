@@ -1,0 +1,157 @@
+/* FOOTER BASE */
+.footer {
+  margin-top: 100px;
+  background-color: #0f0f0f;
+  color: #fff;
+  width: 100%;
+  padding: 60px 5%;
+  font-family: "Oxanium", sans-serif;
+  box-sizing: border-box;
+
+  position: relative;
+  z-index: 50;
+  pointer-events: auto;
+}
+
+/* CONTAINER */
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* LEFT COLUMN: Logo */
+.footer-left {
+  flex: 1;
+}
+
+.footer-logo {
+  height: 50px;
+  cursor: pointer;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.footer-logo:hover {
+  transform: scale(1.2) rotate(-2deg);
+  filter: brightness(1.2);
+}
+
+.footer-tagline {
+  font-size: 1rem;
+  color: #b5b5b5;
+  margin-top: 5px;
+}
+
+/* CENTER COLUMN: Horizontal Links */
+.footer-center {
+  flex: 2;
+  text-align: center;
+}
+
+.footer-center h4 {
+  display: none; /* Hide the "Quick Links" header for a cleaner look */
+}
+
+.footer-center ul {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-center ul li a {
+  color: #b5b5b5;
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 500;
+  transition: color 0.3s ease, transform 0.2s ease, text-shadow 0.3s ease;
+}
+
+.footer-center ul li a:hover {
+  color: #FF9900;
+  transform: translateY(-2px);
+  text-shadow: 0 0 8px #FF9900; /* glow effect on hover */
+}
+
+/* RIGHT COLUMN: Socials */
+.footer-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.footer-right h4 {
+  display: none; /* Hide header for minimalism */
+}
+
+.footer-socials {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  color: #b5b5b5;
+  font-size: 1.6rem;
+  transition: transform 0.2s ease, color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.footer-socials a:hover {
+  color: #FF9900;
+  transform: translateY(-3px) scale(1.1);
+  text-shadow: 0 0 10px #FF9900; /* glow effect on hover */
+}
+
+/* BOTTOM LINE */
+.footer-bottom {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #222;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #555;
+  transition: color 0.3s ease;
+}
+
+
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .footer {
+    margin-top: 20px;
+  }
+
+   .footer-left {
+    display: flex;
+    flex-direction: column; /* stack logo + tagline vertically */
+    align-items: center;    /* center horizontally */
+    text-align: center;     /* center text */
+  }
+
+  .footer-logo {
+    margin: 0 0 10px 0; /* top 0, bottom 10px */
+  }
+
+  .footer-center ul {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .footer-right {
+    justify-content: center;
+  }
+}

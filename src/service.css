@@ -1,0 +1,166 @@
+/* ===============================
+   SERVICES SHOWCASE — MODERN PRO
+================================ */
+
+/* GRID */
+.services-grid-advanced {
+  padding: 140px 48px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+  max-width: 1800px;
+  margin: auto;
+}
+
+/* CARD BASE */
+.service-box {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 20, 20, 0.9),
+    rgba(10, 10, 10, 0.9)
+  );
+  border-radius: 20px;
+  padding: 64px;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  isolation: isolate;
+
+  transition:
+    transform 0.6s cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 0.6s ease,
+    border-color 0.6s ease;
+}
+
+/* SOFT NOISE OVERLAY (luxury feel) */
+.service-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* GLOW FOLLOW EFFECT */
+.service-box::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.12),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  z-index: -1;
+}
+
+/* TYPOGRAPHY */
+.service-box h3 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.service-box p {
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: #b5b5b5;
+  position: relative;
+  z-index: 1;
+  transition: color 0.4s ease;
+}
+
+/* ICON */
+.service-icon {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 36px;
+  opacity: 0.85;
+  transition:
+    transform 0.6s cubic-bezier(0.23, 1, 0.32, 1),
+    filter 0.6s ease,
+    opacity 0.6s ease;
+  position: relative;
+  z-index: 1;
+}
+
+/* CENTER HERO CARD */
+.center-box {
+  grid-column: 2 / 3;
+  grid-row: 1 / 3;
+  background: linear-gradient(
+    180deg,
+    #141414,
+    #0b0b0b
+  );
+  padding: 96px 72px;
+  border-radius: 24px;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* CENTER IMAGE */
+.center-visual {
+  margin-top: 48px;
+  display: flex;
+  justify-content: center;
+}
+
+.center-visual img {
+  width: 340px;
+  opacity: 0.75;
+  filter: grayscale(1);
+  transition: transform 0.8s ease, opacity 0.8s ease;
+}
+
+/* ===== HOVER MAGIC ===== */
+.service-box:hover {
+  transform: translateY(-14px) scale(1.015);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+.service-box:hover::before {
+  opacity: 1;
+}
+
+.service-box:hover p {
+  color: #ffffff;
+}
+
+.service-box:hover .service-icon {
+  transform: translateY(-6px) scale(1.15) rotate(-6deg);
+  opacity: 1;
+  filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.45));
+}
+
+.center-box:hover .center-visual img {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+  .services-grid-advanced {
+    grid-template-columns: 1fr;
+    padding: 0px 24px;
+  }
+
+  .service-box {
+    padding: 44px;
+  }
+
+  .center-box {
+    grid-column: auto;
+    grid-row: auto;
+    order: -1;
+  }
+}
